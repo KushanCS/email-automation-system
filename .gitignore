@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+
+# Virtual env
+.venv/
+
+# Database
+*.db
+
+# Secrets
+.env
+credentials.json
+token.json
+
+# Mac
+.DS_Store
