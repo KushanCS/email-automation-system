@@ -1,6 +1,8 @@
 import os
+
 import requests
 from dotenv import load_dotenv
+
 load_dotenv()
 
 BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN")
@@ -8,22 +10,23 @@ CHAT_ID = os.getenv("TELEGRAM_CHAT_ID")
 
 
 def send_telegram_message(text: str):
-    print("Sending Telegram message...")
-
     if not BOT_TOKEN or not CHAT_ID:
-        print("Missing token or chat ID")
-        return {"ok": False}
+        return {"ok": False, "error": "Missing Telegram bot configuration."}
 
     url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
-
     data = {
         "chat_id": CHAT_ID,
-        "text": text
+        "text": text,
     }
 
-    response = requests.post(url, json=data)
+    try:
+        response = requests.post(url, json=data, timeout=10)
+        response.raise_for_status()
+    except requests.RequestException as exc:
+        print(f"Telegram notification failed: {exc}")
+        return {"ok": False, "error": str(exc)}
 
-    print("📨 Telegram response:", response.json())
-
-    return response.json()
-
+    try:
+        return response.json()
+    except ValueError:
+        return {"ok": response.ok, "status_code": response.status_code}

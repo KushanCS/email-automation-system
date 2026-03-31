@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 
 from app.database import SessionLocal, engine, Base
-from app.schemas import EmailRequest
+from app.schemas import EmailRequest, EmailResponse
 from app.services import process_email, get_filtered_emails
 from app.gmail_service import fetch_latest_emails
 from app.scheduler import start_scheduler
@@ -33,7 +33,7 @@ def root():
     return {"message": "API is running"}
 
 
-@app.post("/process-email")
+@app.post("/process-email", response_model=EmailResponse)
 def process_email_api(email: EmailRequest, db: Session = Depends(get_db)):
     return process_email(email, db)
 
@@ -68,4 +68,3 @@ def sync_gmail(db: Session = Depends(get_db)):
         "synced_count": len(synced_results),
         "results": synced_results
     }
-
