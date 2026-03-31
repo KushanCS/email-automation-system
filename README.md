@@ -38,31 +38,7 @@ Tech Stack
 
 ⸻
 
-Project Structure
-
-email_automation/
-│
-├── app/
-│   ├── main.py               # FastAPI app entry point
-│   ├── gmail_service.py     # Gmail API integration
-│   ├── services.py          # Core logic (processing, classification)
-│   ├── ai_service.py        # AI summarization & classification
-│   ├── telegram_service.py  # Telegram bot integration
-│   ├── scheduler.py         # Background job scheduler
-│   ├── models.py            # Database models
-│   ├── schemas.py           # Pydantic schemas
-│   ├── database.py          # DB connection
-│   └── utils.py             # Cleaning, masking utilities
-│
-├── .env                     # Environment variables (NOT committed)
-├── credentials.json         # Gmail OAuth credentials (NOT committed)
-├── token.json               # Gmail access token (NOT committed)
-└── README.md
-
-
-⸻
-
-⚙️ Setup Instructions
+Setup Instructions
 
 1. Clone repository
 
@@ -114,5 +90,4 @@ To build a scalable SaaS platform that helps users quickly understand important 
 
 Author
 
-Kushan S. Chamikara
-Sri Lanka Institute of Information Technology (SLIIT)
+Kushan S Chamikara
